@@ -1,0 +1,37 @@
+from notion_client import Client
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+notion = Client(auth=os.getenv("NOTION_API_KEY"))
+
+DATABASE_ID = os.getenv("DATABASE_ID")
+
+def add_book(title, author, goodreads_url, status="Want to Read"):
+
+    response = notion.pages.create(
+        parent = {"database_id": DATABASE_ID},
+        properties={
+            "Title": {   
+                "title": [
+                    {"text": {"content": title}}
+                ]
+            },
+            "Author": {
+                "rich_text": [
+                    {"text": {"content": author}}
+                ]
+            },
+            "Link": {   
+                "url": goodreads_url
+            }
+        }
+    )
+    print(response)
+
+# test
+add_book(
+    title="The Great Gatsby",
+    author="F. Scott Fitzgerald",
+    goodreads_url="https://www.goodreads.com/book/show/4671.The_Great_Gatsby"
+)
