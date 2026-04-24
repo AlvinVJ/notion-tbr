@@ -1,5 +1,5 @@
 from fastapi import FastAPI, Request
-from trigger import process_unchecked_links
+# from trigger import process_unchecked_links
 
 app = FastAPI()
 
@@ -13,6 +13,6 @@ async def notion_webhook(req: Request):
         return {"status": "verified"}
 
     # trigger processing
-    process_unchecked_links()
+    # process_unchecked_links()
 
     return {"status": "triggered"}
