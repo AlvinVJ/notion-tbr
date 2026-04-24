@@ -49,6 +49,17 @@ def get_unchecked_items(page_id):
                 text = "".join(
                     t["plain_text"] for t in todo["rich_text"]
                 )
-                unchecked.append(text)
+                unchecked.append({
+                    "id": block["id"],
+                    "text": text
+                })
 
     return unchecked
+
+def check_item(block_id):
+    notion.blocks.update(
+        block_id=block_id,
+        to_do={
+            "checked": True
+        }
+    )
