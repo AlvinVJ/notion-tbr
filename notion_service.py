@@ -35,3 +35,20 @@ add_book(
     author="F. Scott Fitzgerald",
     goodreads_url="https://www.goodreads.com/book/show/4671.The_Great_Gatsby"
 )
+
+def get_unchecked_items(page_id):
+    blocks = notion.blocks.children.list(block_id=page_id)
+
+    unchecked = []
+
+    for block in blocks["results"]:
+        if block["type"] == "to_do":
+            todo = block["to_do"]
+
+            if not todo["checked"]:
+                text = "".join(
+                    t["plain_text"] for t in todo["rich_text"]
+                )
+                unchecked.append(text)
+
+    return unchecked
