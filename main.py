@@ -5,14 +5,19 @@ app = FastAPI()
 
 @app.post("/webhook")
 async def notion_webhook(req: Request):
-    body = await req.json()
-    print("Webhook:", body)
 
-    # verification
+    raw_body = await req.body()
+    print("Raw:", raw_body)
+
+    try:
+        body = await req.json()
+    except Exception:
+        return {"status": "invalid json"}
+
+    print("Parsed:", body)
+
     if "verification_token" in body:
         return {"status": "verified"}
 
-    # trigger processing
-    # process_unchecked_links()
-
-    return {"status": "triggered"}
+    # your logic here
+    return {"status": "ok"}
